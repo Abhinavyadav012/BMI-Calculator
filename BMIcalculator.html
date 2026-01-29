@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional BMI Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons for potential future icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="glass-card">
+        <div class="header">
+            <h1>BMI Pro</h1>
+            <p class="subtitle">Advanced Health Metrics</p>
+        </div>
+
+        <form class="controls" id="bmi-form">
+            <div class="toggle-container">
+                <button type="button" class="toggle-btn active" id="btn-metric">
+                    Metric (kg/cm)
+                </button>
+                <button type="button" class="toggle-btn" id="btn-imperial">
+                    Imperial (lb/ft)
+                </button>
+            </div>
+
+            <!-- Metric Inputs -->
+            <div id="metric-inputs">
+                <div class="input-group">
+                    <label class="label">Height (cm)</label>
+                    <input type="number" id="in-height-cm" class="custom-input" placeholder="175" min="1" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label class="label">Weight (kg)</label>
+                    <input type="number" id="in-weight-kg" class="custom-input" placeholder="70" min="1" step="0.1">
+                </div>
+            </div>
+
+            <!-- Imperial Inputs (Hidden by default) -->
+            <div id="imperial-inputs" class="hidden">
+                <div class="input-group">
+                    <label class="label">Height</label>
+                    <div class="input-row">
+                        <input type="number" id="in-height-ft" class="custom-input" placeholder="ft" min="1">
+                        <input type="number" id="in-height-in" class="custom-input" placeholder="in" min="0" max="11">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="label">Weight (lb)</label>
+                    <input type="number" id="in-weight-lbs" class="custom-input" placeholder="150" min="1" step="0.1">
+                </div>
+            </div>
+
+            <button type="submit" class="calc-btn">
+                Calculate Results
+            </button>
+        </form>
+
+        <div id="result-panel" class="result-panel">
+            <div id="status-badge" class="bmi-status badge-normal">
+                Normal Weight
+            </div>
+            <div id="bmi-score" class="bmi-score">
+                0.0
+            </div>
+            
+            <div class="meter-track">
+                <div class="meter-fill"></div>
+                <div id="meter-indicator" class="meter-indicator" style="left: 0%;"></div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-label">Healthy Range</div>
+                    <div id="val-range" class="info-value">--</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Current Unit</div>
+                    <div id="val-unit" class="info-value">Metric</div>
+                </div>
+            </div>
+
+            <!-- Diet & Suggestions Section -->
+            <div id="diet-suggestions" class="diet-section" style="display: none;">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
